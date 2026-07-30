@@ -1,17 +1,11 @@
 # RetailPilot AI - Autonomous Inventory Processing System
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.111+-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![LangGraph](https://img.shields.io/badge/LangGraph-Stateful_Workflow-FF6F61?style=flat&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
-[![CrewAI](https://img.shields.io/badge/CrewAI-Multi--Agent-6B46C1?style=flat)](https://crewai.com)
-[![PostgreSQL pgvector](https://img.shields.io/badge/PostgreSQL-pgvector_16-4169E1?style=flat&logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
-[![FastMCP](https://img.shields.io/badge/Model_Context_Protocol-FastMCP-000000?style=flat)](https://modelcontextprotocol.io)
 
 **RetailPilot AI** is an enterprise-grade, multi-agent autonomous inventory processing platform designed for departmental stores and retail chains. It automates supplier invoice ingestion, text OCR, semantic product matching, stock validation, Human-in-the-Loop manager approval, and transactional database updates via the Model Context Protocol (MCP).
 
 ---
 
-## 🌟 Key System Capabilities
+##  Key System Capabilities
 
 - **Autonomous Ingestion & Multi-Format Parsing**: Automatically monitors Google Drive or accepts direct web uploads for invoices in PNG, JPG, JPEG, and PDF formats.
 - **Multi-Agent Reasoning (CrewAI)**: Specialized AI agents extract metadata, perform OCR quality control, run catalog matching, audit item discrepancies, and construct executive summaries.
@@ -22,7 +16,7 @@
 
 ---
 
-## 🛠️ Complete Tech Stack Breakdown
+##  Complete Tech Stack Breakdown
 
 ### 1. Frontend & User Experience
 - **Framework**: React 18 (Standalone JSX compilation via Babel CDN)
@@ -76,43 +70,8 @@ Built using the **FastMCP** specification:
 
 ---
 
-## 📐 System Architecture Flow
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Store Manager / User
-    participant Frontend as React UI
-    participant API as FastAPI Backend
-    participant Graph as LangGraph Workflow
-    participant Agents as CrewAI Agents
-    participant DB as PostgreSQL (pgvector)
-    participant MCP as FastMCP Services
-    participant Cal as Google Calendar API
-
-    User->>Frontend: Upload Invoice (PNG/JPG/PDF)
-    Frontend->>API: POST /api/v1/invoices/upload
-    API->>Graph: Initialize Thread & State
-    Graph->>Agents: Step 1: PaddleOCR Text Extraction
-    Graph->>Agents: Step 2: Metadata & Line Item Extraction
-    Graph->>DB: Step 3: pgvector Cosine Search & Catalog Match
-    Graph->>Agents: Step 4: Validate Subtotals & Quantities
-    Graph-->>API: Breakpoint Reached: HITL Approval Required
-    API-->>Frontend: Return Pending Approval Summary & Matched Items
-    User->>Frontend: Click "Approve Invoice"
-    Frontend->>API: POST /api/v1/invoices/approve/{thread_id}
-    API->>Graph: Resume Execution with Approved State
-    Graph->>MCP: Step 5: Execute PostgreSQL MCP Transaction
-    MCP->>DB: Commit Stock Updates & Audit Logs
-    Graph->>MCP: Step 6: Trigger Calendar MCP Audit Event
-    MCP->>Cal: Create Google Calendar Event
-    Graph-->>API: Return Final Processing Result
-    API-->>Frontend: Display Completed Status & Refresh Inventory UI
-```
-
----
-
-## 📁 Clean Architecture Directory Structure
+## Clean Architecture Directory Structure
 
 ```
 RetailPilot-AI/
@@ -146,7 +105,7 @@ RetailPilot-AI/
 
 ---
 
-## 🌐 API Reference
+## API Reference
 
 | Method | Endpoint | Summary |
 | :--- | :--- | :--- |
@@ -163,7 +122,7 @@ RetailPilot-AI/
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -259,7 +218,7 @@ Once running:
 
 ---
 
-## 🔌 Running MCP Services
+##  Running MCP Services
 
 You can launch Model Context Protocol (MCP) clients independently:
 
@@ -276,22 +235,3 @@ python run_calendar_mcp.py
 
 ---
 
-## 🧪 Testing & Verification
-
-Run the automated test suite using `pytest`:
-
-```bash
-pytest -v
-```
-
-Inspect database state directly from the terminal at any time:
-
-```bash
-python show_db_terminal.py
-```
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
