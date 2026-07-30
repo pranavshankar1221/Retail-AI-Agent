@@ -1,0 +1,99 @@
+# ==============================================================================
+# RetailPilot AI - Production Git Ignore Rules
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Environment Variables & Secret Credentials
+# ------------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.env
+credentials.json
+token.json
+*.pem
+*.key
+*.crt
+
+# ------------------------------------------------------------------------------
+# Python Bytecode & Compiled Files
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ------------------------------------------------------------------------------
+# Virtual Environments
+# ------------------------------------------------------------------------------
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ------------------------------------------------------------------------------
+# Testing & Code Coverage
+# ------------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.noserc
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# ------------------------------------------------------------------------------
+# Temporary Downloads & Generated Logs
+# ------------------------------------------------------------------------------
+*.log
+logs/
+temp_downloads/*
+!temp_downloads/.gitkeep
+temp_*
+*.tmp
+scratch/
+
+# ------------------------------------------------------------------------------
+# IDE, Editors & Agent Tool Workspace Directories
+# ------------------------------------------------------------------------------
+.gemini/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ------------------------------------------------------------------------------
+# Operating System & Artifact Junk Files
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

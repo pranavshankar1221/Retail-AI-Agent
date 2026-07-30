@@ -1,0 +1,42 @@
+# Core Web & API Framework
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# Multi-Agent Frameworks & LLMs
+crewai>=0.41.0
+crewai-tools>=0.4.0
+langgraph>=0.1.5
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-google-genai>=1.0.5
+langchain-openai>=0.1.8
+langsmith>=0.1.60
+
+# Database & Vector Search
+sqlalchemy[asyncio]>=2.0.30
+asyncpg>=0.29.0
+psycopg2-binary>=2.9.9
+pgvector>=0.2.5
+rapidfuzz>=3.9.0
+
+# Image & Document Processing
+pillow>=10.3.0
+pypdf>=4.2.0
+
+# Model Context Protocol (MCP) & Google APIs
+mcp>=1.0.0
+google-api-python-client>=2.130.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+httpx>=0.27.0
+aiofiles>=23.2.1
+python-multipart>=0.0.9
+
+
+# Testing & Linting
+pytest>=8.2.0
+pytest-asyncio>=0.23.7
+black>=24.4.2
+ruff>=0.4.4

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retailpilot-ai"
+version = "1.0.0"
+description = "Autonomous Inventory Processing System using CrewAI, LangGraph, PostgreSQL pgvector & MCP Clients"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Senior AI Architect", email = "architect@retailpilot.ai" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
